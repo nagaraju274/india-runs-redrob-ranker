@@ -4,24 +4,24 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "<FILL_ME team name>"
+team_name: "Blackwing"
 
 primary_contact:
   name: "Nallaboina Nagaraju"
-  email: "<FILL_ME your email>"
-  phone: "<FILL_ME your phone>"
+  email: "naagalways@gmail.com"
+  phone: "9160973435"
 
 team_members:
   - name: "Nallaboina Nagaraju"
-    email: "<FILL_ME your email>"
+    email: "naagalways@gmail.com"
     role: "AI Engineer"
 
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "<FILL_ME https://github.com/YOUR_USERNAME/YOUR_REPO>"
+github_repo: "https://github.com/nagaraju274/india-runs-redrob-ranker"
 
-sandbox_link: "<FILL_ME hosted sandbox URL — HF Spaces / Streamlit Cloud / Colab / Replit>"
+sandbox_link: "https://nagaraju274-india-runs-redrob-ranker.streamlit.app"
 
 reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
 
@@ -29,11 +29,11 @@ reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submi
 # Compute environment — fill these in based on the machine you actually ran on
 # ============================================================================
 compute:
-  platform: "<FILL_ME e.g. 'Windows 11 laptop', 'MacBook Air M1'>"
-  cpu_cores: <FILL_ME>
-  ram_gb: <FILL_ME>
-  python_version: "<FILL_ME run: python --version>"
-  os: "<FILL_ME>"
+  platform: "Windows 11"
+  cpu_cores: 8
+  ram_gb: 8
+  python_version: "3.14.2"
+  os: "Windows 11"
   uses_gpu_for_inference: false
   has_network_during_ranking: false
   pre_computation_required: false
@@ -90,3 +90,4 @@ declarations:
   no_collusion: true
   honeypot_check_done: true
   reproduction_tested: true
+
