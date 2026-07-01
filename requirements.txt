@@ -1,0 +1,7 @@
+# Core ranking pipeline (rank.py) — required for reproduction
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+
+# Sandbox demo app (app.py) only — not needed to reproduce submission.csv
+streamlit>=1.30

@@ -1,0 +1,92 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in the <FILL_ME> placeholders before submitting.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "<FILL_ME team name>"
+
+primary_contact:
+  name: "Nallaboina Nagaraju"
+  email: "<FILL_ME your email>"
+  phone: "<FILL_ME your phone>"
+
+team_members:
+  - name: "Nallaboina Nagaraju"
+    email: "<FILL_ME your email>"
+    role: "AI Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "<FILL_ME https://github.com/YOUR_USERNAME/YOUR_REPO>"
+
+sandbox_link: "<FILL_ME hosted sandbox URL — HF Spaces / Streamlit Cloud / Colab / Replit>"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment — fill these in based on the machine you actually ran on
+# ============================================================================
+compute:
+  platform: "<FILL_ME e.g. 'Windows 11 laptop', 'MacBook Air M1'>"
+  cpu_cores: <FILL_ME>
+  ram_gb: <FILL_ME>
+  python_version: "<FILL_ME run: python --version>"
+  os: "<FILL_ME>"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude throughout development: drafting the initial ranking
+  architecture, writing and iterating on rank.py and jd_requirements.py,
+  and debugging tie-breaking logic against the official
+  validate_submission.py validator. All JD-requirement encoding,
+  scoring-weight decisions, and honeypot-detection heuristics were
+  reviewed, tested against the actual candidates.jsonl output, and
+  manually inspected (top-100, rank 20-25, rank 60-65 spot checks) before
+  finalizing. No candidate data was sent to any external LLM API at
+  ranking time — all reasoning text is generated locally from the
+  candidate's own extracted fields, with zero network calls.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Hybrid ranker combining four signals: (1) TF-IDF + cosine similarity
+  between each candidate's profile text and a hand-written dense JD
+  anchor, fully offline and CPU-only; (2) structured matching against the
+  JD's four explicit must-have capability areas (embeddings/retrieval,
+  vector-DB/hybrid-search, Python, eval frameworks) plus its explicit
+  disqualifier list (pure-research-only, LangChain-tutorial-only AI
+  exposure, all-consulting careers, job-hoppers, CV/speech/robotics
+  without NLP/IR crossover), encoded by hand in jd_requirements.py since
+  the JD itself warns against pure keyword matching; (3) a behavioral
+  availability score aggregating 7 of the 23 redrob_signals (recency,
+  open-to-work, response rate, interview completion, offer acceptance,
+  profile completeness, GitHub activity); (4) location/notice/seniority
+  preference alignment. An internal-consistency honeypot heuristic
+  (duration-vs-experience mismatches, near-zero-duration "expert" skills,
+  unrealistic skill breadth) soft-penalizes 22 suspicious profiles on the
+  full 100K pool; none reach the top 100. Reasoning text is template-
+  assembled directly from each candidate's own fields, not LLM-generated,
+  so it cannot hallucinate. Full pipeline runs in ~65 seconds on a
+  CPU-only 16GB machine for the full 100K candidate pool.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
